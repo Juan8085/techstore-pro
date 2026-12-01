@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Campo, { claseInput } from "./Campo.jsx";
+import Campo, { claseInput } from "../components/Campo.jsx";
 
 const URL_API = "http://localhost:3000/api/auth";
 const URL_COLOMBIA = "https://api-colombia.com/api/v1";
@@ -35,7 +35,7 @@ function Registro() {
     const departamentoId = elegido ? elegido.id : null;
 
     useEffect(() => {
-        fetch(URL_COLOMBIA + "/Departament")
+        fetch(URL_COLOMBIA + "/Department")
             .then((res) => res.json())
             .then((datos) => setDepartamentos(datos.sort(porNombre)))
             .catch(() => setDepartamentos([]));
