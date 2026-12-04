@@ -3,7 +3,7 @@ import ProductCard from "../components/ProductCard.jsx";
 import ProductoModal from "../components/ProductoModal.jsx";
 
 
-function precioNumeros(p) {
+function precioNumero(p) {
     return Number(p.precio.replace(/\D/g, ""))
 }
 
@@ -57,7 +57,7 @@ function Productos() {
                 <select
                     value={orden}
                     onChange={(e) => setOrden(e.target.value)}
-                    className="px-4 py-2 border-gray-300 rounded-card bg-paper text-sm focus:outline-none focus:border-ink"
+                    className="px-4 py-2 border border-gray-300 rounded-card bg-paper text-sm focus:outline-none focus:border-ink"
                 >
                     <option value="original">Orden original</option>
                     <option value="menor">Menor precio</option>

@@ -105,8 +105,8 @@ function Login() {
 
                 <button
                     type="submit"
-                    disabled={estado === "enviado"}
-                    className="bg-ink text-papper px-7 py-3.5 rounded-card text-sm font-semibold enabled:hover:bg-accent transition-colors disabled:cursor-not-allowed"
+                    disabled={estado === "enviando"}
+                    className="bg-ink text-paper px-7 py-3.5 rounded-card text-sm font-semibold enabled:hover:bg-accent transition-colors disabled:cursor-not-allowed"
                 >
                     {estado === "enviando" ? "Entrando..." : "Entrar ->"}
                 </button>

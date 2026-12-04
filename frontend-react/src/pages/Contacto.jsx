@@ -12,8 +12,8 @@ const FORM_VACIO = {
 };
 
 const datosContacto = [
-    { titulo: "Direcciòn", lineas: ["calle 7 # 8-30", "Garzón, Huila, Colombia"] },
-    { titulo: "Teléfono", lineas: ["300 000 0000", "8 am - 6 pm ﹒ Lun a Sáb"] },
+    { titulo: "Dirección", lineas: ["Calle 7 # 8-30", "Garzón, Huila, Colombia"] },
+    { titulo: "Teléfono", lineas: ["300 000 0000", "8 am – 6 pm · Lun a Sáb"] },
     { titulo: "Correo", lineas: ["info@miproyecto.co"] },
 ];
 
@@ -32,13 +32,13 @@ function Contacto() {
     function validar() {
         const nuevos = {};
         if (form.nombre.trim().length < 3) {
-            nuevos.nombre = "Escribe tu nombre completo, minimo 3 caracteres";
+            nuevos.nombre = "Escribe tu nombre completo (mínimo 3 caracteres)";
         }
         if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-            nuevos.email = "Escribe un correo valido, como nombre@correo.com";
+            nuevos.email = "Escribe un correo válido, como nombre@correo.com";
         }
         if (form.telefono && !/^\d{7,10}$/.test(form.telefono)) {
-            nuevos.telefono = "Solo números, entre 7 y 10 caracteres";
+            nuevos.telefono = "Solo números, entre 7 y 10 dígitos";
         }
         if (!form.asunto) {
             nuevos.asunto = "Selecciona un asunto";
@@ -60,7 +60,7 @@ function Contacto() {
         try {
             const res = await fetch(URL_API, {
                 method: "POST",
-                headers: { "content-Type": "application/json" },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(form),
             });
             const datos = await res.json();
@@ -78,15 +78,15 @@ function Contacto() {
 
     return (
         <div className="flex flex-col gap-16">
-            <section className=" max-w 2-xl pt-6">
+            <section className="max-w-2xl pt-6">
                 <p className="font-mono text-xs uppercase tracking-widest text-gray-500">
-                    Conectado
+                    Contacto
                 </p>
                 <h1 className="font-display font-bold text-5xl tracking-tighter mt-4 mb-6">
                     Hablemos<span className="text-accent">.</span>
                 </h1>
                 <p className="text-lg text-gray-700 leading-relaxed">
-                    Estamos para ayudarte. Escribenos y te respondemos pronto.
+                    Estamos para ayudarte. Escríbenos y te respondemos pronto.
                 </p>
             </section>
 
@@ -155,17 +155,17 @@ function Contacto() {
                             rows={5}
                             value={form.mensaje}
                             onChange={manejarCambio}
-                            placeholder="Escribe tu mensaje aqui..."
+                            placeholder="Escribe tu mensaje aquí..."
                             className={claseInput(errores.mensaje)}
                         />
                     </Campo>
 
                     <button
                         type="submit"
-                        disabled={estado === "enviado"}
+                        disabled={estado === "enviando"}
                         className="self-start bg-ink text-paper px-7 py-3.5 rounded-card text-sm font-semibold enabled:hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        {estado === "enviado" ? "Enviando..." : "Enviar mensaje ->"}
+                        {estado === "enviando" ? "Enviando..." : "Enviar mensaje →"}
                     </button>
 
                     {estado === "exito" && (
@@ -174,7 +174,7 @@ function Contacto() {
                         </p>
                     )}
                     {estado === "error" && (
-                        <p role="alert" className="bg-gray-50 rounded-card p-4t text-sm font-semibold text-accent-dark">
+                        <p role="alert" className="bg-gray-50 rounded-card p-4 text-sm font-semibold text-accent-dark">
                             {mensajeError}
                         </p>
                     )}

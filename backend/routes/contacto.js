@@ -11,11 +11,11 @@ router.post('/', async (req, res) => {
 
         await Mensaje.create({ nombre, email, telefono, asunto, mensaje });
 
-        res.status(201).json({ message: 'Mensaje recibido' });
+        res.status(201).json({ mensaje: 'Mensaje recibido' });
     } catch (error) {
-        // Si falló una regla del modelo,se devuelve el primer error en español
-        if (error.name === 'validationError') {
-            const firstError = Object.values(error.errors)[0].message;
+        // Si falló una regla del modelo, se devuelve el primer error en español
+        if (error.name === 'ValidationError') {
+            const primero = Object.values(error.errors)[0].message;
             return res.status(400).json({ error: primero });
         }
         res.status(500).json({ error: 'Error al guardar el mensaje' });

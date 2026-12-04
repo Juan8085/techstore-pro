@@ -12,7 +12,7 @@ const mensajeSchema = new mongoose.Schema({
     },
     email: {
         type: String,
-        required: [true, 'El email es obligatorio'],
+        required: [true, 'El correo es obligatorio'],
         trim: true,
         lowercase: true,
         match: [/^\S+@\S+\.\S+$/, 'El correo no es válido'],
@@ -20,14 +20,15 @@ const mensajeSchema = new mongoose.Schema({
     telefono: {
         type: String,
         trim: true,
-        match: [/^\+?\d{7,15}$/, 'El teléfono debe tener entre 7 y 10 digitos']
+        default: '',
+        match: [/^(\d{7,10})?$/, 'El teléfono debe tener entre 7 y 10 dígitos']
     },
     asunto: {
         type: String,
-        required: [true, 'seleccione un asunto'],
+        required: [true, 'Selecciona un asunto'],
         enum: {
             values: ['consulta', 'pedido', 'soporte', 'otro'],
-            message: 'El asunto no es valido'
+            message: 'El asunto no es válido'
         }
     },
     mensaje: {

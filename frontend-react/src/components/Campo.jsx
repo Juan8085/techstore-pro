@@ -1,6 +1,6 @@
 export function claseInput(error) {
     const base=
-    "w-full px-4 py-3 rounded-card border bg-papper text-sm focus:outline-none focus:border-ink transition-colors";
+    "w-full px-4 py-3 rounded-card border bg-paper text-sm focus:outline-none focus:border-ink transition-colors";
     return base + (error ? " border-accent" : " border-gray-300");
 }
 

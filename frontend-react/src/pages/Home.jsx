@@ -22,7 +22,7 @@ function Home() {
     const catalogo = productos.slice(0, 4);
 
     const estadisticas = [
-        { valor: cargando ? "Cargando" : error ? "-" : productos.length, etiqueta: "productos" },
+        { valor: cargando || error ? "—" : productos.length, etiqueta: "productos" },
         { valor: "2023", etiqueta: "desde" },
         { valor: "Huila", etiqueta: "Garzón" },
     ];
@@ -31,7 +31,7 @@ function Home() {
         <div className="flex flex-col gap-24">
             {/* HERO */}
             <section className="relative flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden pt-6">
-                <span className="hidden md:block absolute -top-10 -right-4 font-display font-bold text-[280px] leading-none tracking-tighter text-gray-500 select-none pointer-events-none">
+                <span className="hidden md:block absolute -top-10 -right-4 font-display font-bold text-[280px] leading-none tracking-tighter text-gray-50 select-none pointer-events-none">
                     01
                 </span>
 
